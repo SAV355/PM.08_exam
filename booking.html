@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Паркинг "Центральный" - RusParking</title>
+    <link rel="stylesheet" href="css/booking.css">
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Подключаем иконки (FontAwesome или аналоги, если используете) -->
+</head>
+<body>
+
+    <!-- Шапка (header) -->
+    <header class="main-header">
+        <div class="container header-content">
+            <a href="index.html" class="logo">
+                <!-- SVG Логотип -->
+                <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="40" height="40" rx="8" fill="#FF4757"/>
+                    <path d="M14 29V11H20.5C23.5 11 25.5 12.5 25.5 15.5C25.5 18.5 23.5 20 20.5 20H17V29H14Z" fill="white" stroke="white" stroke-width="2"/>
+                </svg>
+                <span class="logo-text">RusParking</span>
+            </a>
+
+            <nav class="main-nav">
+                <ul class="nav-list">
+                    <li><a href="index.html" class="nav-link">Акции</a></li>
+                    <li><a href="search.html" class="nav-link">Поиск</a></li>
+                    <li><a href="booking.html" class="nav-link">Управление бронью</a></li>
+                </ul>
+            </nav>
+            
+            <!-- Мобильное меню  -->
+            <button class="mobile-menu-btn" aria-label="Меню">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main -->
+
+    <main class="main-content">
+        <div class="container">
+            <!--  -->
+            <div class="breadcrumbs">
+                <a href="index.html">Главная</a> / <a href="search.html">Поиск</a> / Паркинг "Центральный"
+            </div>
+
+            <div class="booking-layout">
+                <!-- Левая колонка: Информация и Фото -->
+                <div class="booking-details">
+                    <h1 class="page-title">Паркинг "Центральный" <span class="badge badge-success">Открыто</span></h1>
+                    <p class="address-large">📍 Москва, ул. Тверская, д. 12</p>
+                    
+                    <div class="gallery-grid">
+                        <div class="main-photo" style="background-color: #ddd; height: 300px;">
+                            <!-- главное фото -->
+                            <img src="https://via.placeholder.com/800x400" alt="Парковка" style="width:100%; height:100%; object-fit:cover;">
+                        </div>
+                        <div class="secondary-photos">
+                            <div class="photo-thumb" style="background-color: #eee;"></div>
+                            <div class="photo-thumb" style="background-color: #eee;"></div>
+                        </div>
+                    </div>
+
+                    <div class="description-block">
+                        <h3>Описание</h3>
+                        <p>Современный подземный паркинг в самом центре города. Круглосуточная охрана, видеонаблюдение, удобный въезд для низких автомобилей. Есть зарядка для электрокаров.</p>
+                        
+                        <div class="features-list">
+                            <div class="feature-item">📹 Видеонаблюдение</div>
+                            <div class="feature-item">👮 Охрана 24/7</div>
+                            <div class="feature-item">⚡ Зарядка EV</div>
+                            <div class="feature-item">🚽 Туалет</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Правая колонка: Калькулятор и Кнопка брони -->
+                <div class="booking-sidebar">
+                    <div class="booking-card sticky-card">
+                        <div class="price-header">
+                            <span class="price-big">150 ₽</span>
+                            <span class="price-desc">/ час</span>
+                        </div>
+                        
+                        <form id="booking-calculator" class="booking-form">
+                            <div class="form-group">
+                                <label>Дата заезда</label>
+                                <input type="date" class="form-input" required>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Время с</label>
+                                    <input type="time" class="form-input" value="12:00">
+                                </div>
+                                <div class="form-group">
+                                    <label>Время по</label>
+                                    <input type="time" class="form-input" value="14:00">
+                                </div>
+                            </div>
+                            
+                            <div class="total-price-block">
+                                <span>Итого к оплате:</span>
+                                <span class="total-sum">300 ₽</span>
+                            </div>
+
+                            <button type="button" class="btn btn-primary btn-block" onclick="openModal()">Забронировать место</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- МОДАЛЬНОЕ ОКНО БРОНИРОВАНИЯ -->
+    <div id="bookingModal" class="modal-overlay" style="display: none;">
+        <div class="modal-window">
+            <div class="modal-header">
+                <h3>Подтверждение бронирования</h3>
+                <span class="close-modal" onclick="closeModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <div class="form-group">
+                        <label>Номер автомобиля</label>
+                        <input type="text" class="form-input" placeholder="А 000 АА 777" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Телефон</label>
+                        <input type="tel" class="form-input" placeholder="+7 (999) ..." required>
+                    </div>
+                    <div class="payment-method">
+                        <label>Способ оплаты</label>
+                        <select class="form-input">
+                            <option>Картой онлайн</option>
+                            <option>При въезде</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Оплатить и забронировать</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <footer class="main-footer">
+        <div class="container footer-content">
+            <div class="footer-col">
+                <h3>RusParking</h3>
+                <p>Удобный поиск парковок по всей России.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Меню</h4>
+                <ul class="footer-nav">
+                    <li><a href="index.html">Акции</a></li>
+                    <li><a href="search.html">Поиск</a></li>
+                    <li><a href="booking_management.html">Мои бронирования</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Контакты</h4>
+                <a href="tel:88005553535" class="phone-link">8 (800) 555-35-35</a>
+                <p>support@rusparking.ru</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 RusParking. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <!-- скрипт для модального окна -->
+    <script>
+        function openModal() {
+            document.getElementById('bookingModal').style.display = 'flex';
+        }
+        function closeModal() {
+            document.getElementById('bookingModal').style.display = 'none';
+        }
+    </script>
+</body>
+</html>

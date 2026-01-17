@@ -1,0 +1,144 @@
+/* СТИЛИ ДЛЯ СТРАНИЦЫ БРОНИРОВАНИЯ (booking) */
+
+.booking-layout {
+    display: grid;
+    grid-template-columns: 2fr 1fr; /* Левая часть 2fr, правая 1fr */
+    gap: 30px;
+    margin-top: 20px;
+}
+
+/* Галерея */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: 3fr 1fr;
+    gap: 10px;
+    margin: 20px 0;
+    height: 300px;
+}
+
+.secondary-photos {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.photo-thumb {
+    flex: 1;
+    background-color: #ddd;
+    border-radius: 4px;
+}
+
+.main-photo {
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+/* Особенности (теги) */
+.features-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.feature-item {
+    background: #f1f2f6;
+    padding: 8px 12px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    color: #2d3436;
+}
+
+/* Сайдбар (Правая колонка) */
+.booking-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    border: 1px solid #dfe6e9;
+}
+
+/* эффект для сайдбара */
+.sticky-card {
+    position: sticky;
+    top: 20px; /* Отступ от верха при скролле */
+}
+
+.price-big {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #2d3436;
+}
+
+.total-price-block {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 20px 0;
+    font-weight: bold;
+    font-size: 1.1rem;
+    border-top: 1px solid #eee;
+    padding-top: 15px;
+}
+
+/* МОДАЛЬНОЕ ОКНО */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5); /* Затемнение фона */
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    /* display: flex; - включается через JS */
+}
+
+.modal-window {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    width: 100%;
+    max-width: 400px;
+    position: relative;
+    animation: slideDown 0.3s ease;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.close-modal {
+    font-size: 24px;
+    cursor: pointer;
+    color: #999;
+}
+
+@keyframes slideDown {
+    from { transform: translateY(-20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+/* Адаптив для мобильных */
+@media (max-width: 768px) {
+    .booking-layout {
+        grid-template-columns: 1fr; /* Одна колонка на телефоне */
+    }
+    
+    .gallery-grid {
+        grid-template-columns: 1fr; /* Фото друг под другом или слайдер */
+        height: auto;
+    }
+    
+    .secondary-photos {
+        display: none; /* Скрываем мелкие фото на телефоне для простоты */
+    }
+    
+    .main-photo {
+        height: 200px !important;
+    }
+}

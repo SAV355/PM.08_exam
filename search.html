@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Поиск парковки - RusParking</title>
+    <!-- Подключаем те же стили -->
+    <link rel="stylesheet" href="css/search.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Шапка (header) -->
+    <!-- Header  -->
+    <header class="main-header">
+        <div class="container header-content">
+            <a href="index.html" class="logo">
+                <!-- SVG Логотип -->
+                <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="40" height="40" rx="8" fill="#FF4757"/>
+                    <path d="M14 29V11H20.5C23.5 11 25.5 12.5 25.5 15.5C25.5 18.5 23.5 20 20.5 20H17V29H14Z" fill="white" stroke="white" stroke-width="2"/>
+                </svg>
+                <span class="logo-text">RusParking</span>
+            </a>
+
+            <nav class="main-nav">
+                <ul class="nav-list">
+                    <li><a href="index.html" class="nav-link">Акции</a></li>
+                    <li><a href="search.html" class="nav-link">Поиск</a></li>
+                    <li><a href="booking.html" class="nav-link">Управление бронью</a></li>
+                </ul>
+            </nav>
+            
+            <!-- Мобильное меню  -->
+            <button class="mobile-menu-btn" aria-label="Меню">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- Блок вторичного поиска (сжатый) -->
+        <section class="compact-search">
+            <div class="container">
+                <form class="compact-search-form">
+                    <input type="text" placeholder="Москва, Красная площадь..." value="Москва, Центр" class="compact-input">
+                    <input type="datetime-local" class="compact-input">
+                    <button type="button" class="btn btn-primary">Найти</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Основная область: Фильтры + Выдача -->
+        <section class="search-results-section">
+            <div class="container search-layout">
+                
+                <!-- Левая колонка: Фильтры -->
+                <aside class="filters-sidebar">
+                    <div class="filter-group">
+                        <h3>Цена за час</h3>
+                        <div class="range-slider-mock">
+                            <input type="range" min="50" max="500" value="150">
+                            <div class="price-labels">
+                                <span>50₽</span>
+                                <span>500₽</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <h3>Удобства</h3>
+                        <label class="checkbox-row">
+                            <input type="checkbox" checked>
+                            <span>Видеонаблюдение</span>
+                        </label>
+                        <label class="checkbox-row">
+                            <input type="checkbox">
+                            <span>Крытая парковка</span>
+                        </label>
+                        <label class="checkbox-row">
+                            <input type="checkbox">
+                            <span>Зарядка EV</span>
+                        </label>
+                        <label class="checkbox-row">
+                            <input type="checkbox">
+                            <span>Охрана 24/7</span>
+                        </label>
+                    </div>
+                </aside>
+
+                <!-- Правая колонка: Список парковок -->
+                <div class="results-grid">
+                    
+                    <!-- Карточка парковки 1 -->
+                    <div class="parking-card">
+                        <div class="card-image" style="background-color: #dfe6e9;">
+                            <img src="/img/parcing/card-image1.jpg" alt="img1">
+                            <span class="badge badge-success">Рекомендуем</span>
+                        </div>
+                        <div class="card-content">
+                            <div class="card-header-row">
+                                <h3 class="parking-title">Паркинг "Центральный"</h3>
+                                <div class="parking-rating">★ 4.9</div>
+                            </div>
+                            <p class="parking-address">ул. Тверская, д. 12</p>
+                            <div class="parking-features">
+                                <span class="feature-tag">📹 Камеры</span>
+                                <span class="feature-tag">👮 Охрана</span>
+                            </div>
+                            <div class="card-footer-row">
+                                <div class="price-block">
+                                    <span class="price-value">150 ₽</span>
+                                    <span class="price-period">/ час</span>
+                                </div>
+                                <a href="#" class="btn btn-primary btn-sm">Забронировать</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Карточка парковки 2 -->
+                    <div class="parking-card">
+                        <div class="card-image" style="background-color: #b2bec3;">
+                            <img src="/img/parcing/card-image2.jpg" alt="img2">
+                            <span class="badge badge-success">Рекомендуем</span>
+                        </div>
+                        <div class="card-content">
+                            <div class="card-header-row">
+                                <h3 class="parking-title">ТЦ "Галерея"</h3>
+                                <div class="parking-rating">★ 4.5</div>
+                            </div>
+                            <p class="parking-address">Лиговский пр., 30А</p>
+                            <div class="parking-features">
+                                <span class="feature-tag">☂️ Крытая</span>
+                                <span class="feature-tag">🔌 EV зарядка</span>
+                            </div>
+                            <div class="card-footer-row">
+                                <div class="price-block">
+                                    <span class="price-value">100 ₽</span>
+                                    <span class="price-period">/ час</span>
+                                </div>
+                                <a href="#" class="btn btn-primary btn-sm">Забронировать</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Карточка парковки 3 -->
+                    <div class="parking-card">
+                        <div class="card-image" style="background-color: #636e72;">
+                            <img src="/img/parcing/card-image3.jpg" alt="img3">
+                            <span class="badge badge-danger">Мест мало</span>
+                        </div>
+                        <div class="card-content">
+                            <div class="card-header-row">
+                                <h3 class="parking-title">Аэропорт (P2)</h3>
+                                <div class="parking-rating">★ 4.2</div>
+                            </div>
+                            <p class="parking-address">Шереметьево, Терминал B</p>
+                            <div class="parking-features">
+                                <span class="feature-tag">✈️ Трансфер</span>
+                            </div>
+                            <div class="card-footer-row">
+                                <div class="price-block">
+                                    <span class="price-value">300 ₽</span>
+                                    <span class="price-period">/ час</span>
+                                </div>
+                                <a href="#" class="btn btn-primary btn-sm">Забронировать</a>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Футер (копия из index.html) -->
+    <footer class="main-footer">
+        <div class="container footer-content">
+            <div class="footer-col">
+                <h3>RusParking</h3>
+                <p>Удобный поиск парковок по всей России.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Меню</h4>
+                <ul class="footer-nav">
+                    <li><a href="index.html">Акции</a></li>
+                    <li><a href="search.html">Поиск</a></li>
+                    <li><a href="booking_management.html">Мои бронирования</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Контакты</h4>
+                <a href="tel:88005553535" class="phone-link">8 (800) 555-35-35</a>
+                <p>support@rusparking.ru</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 RusParking. Все права защищены.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RusParking — Сервис поиска парковок</title>
+    <link rel="stylesheet" href="css/style.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+</head>
+<body>
+
+    <!-- Header  -->
+    <header class="main-header">
+        <div class="container header-content">
+            <a href="index.html" class="logo">
+                <!-- Логотип -->
+                <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="40" height="40" rx="8" fill="#FF4757"/>
+                    <path d="M14 29V11H20.5C23.5 11 25.5 12.5 25.5 15.5C25.5 18.5 23.5 20 20.5 20H17V29H14Z" fill="white" stroke="white" stroke-width="2"/>
+                </svg>
+                <span class="logo-text">RusParking</span>
+            </a>
+
+            <nav class="main-nav" id="mainNav">
+                <ul class="nav-list">
+                    <li><a href="index.html" class="nav-link">Акции</a></li>
+                    <li><a href="search.html" class="nav-link">Поиск</a></li>
+                    <li><a href="booking.html" class="nav-link">Управление бронью</a></li>
+                </ul>
+            </nav>
+            
+            <!-- Мобильное меню  -->
+            <button class="mobile-menu-btn" aria-label="Меню">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Основной контент () -->
+    <main>
+        <!-- Секция Hero с формой поиска -->
+        <section class="hero-section">
+            <div class="container">
+                <h1 class="hero-title">Найти место для авто</h1>
+                <p class="hero-subtitle">Удобный поиск парковок по всей России</p>
+
+                <form action="search.html" class="search-form" method="get">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="city">Город</label>
+                            <input type="text" id="city" name="city" placeholder="Москва" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="district">Район</label>
+                            <input type="text" id="district" name="district" placeholder="Любой" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="arrival">Заезд</label>
+                            <input type="text" id="arrival" name="arrival" placeholder="Любой" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="departure">Выезд</label>
+                            <input type="text" id="departure" name="departure" placeholder="Любой" required>
+                        </div>
+                        <div class="form-group small-group">
+                            <label for="spots">Место</label>
+                            <input type="number" id="spots" name="spots" value="1" min="1" max="10">
+                        </div>
+                    </div>
+                    <div class="form-footer">
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" id="disability" name="disability">
+                            <label for="disability">Нужно место для инвалидов</label>
+                        </div>
+                        <button type="submit" class="btn btn-primary search-btn">Найти место</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+<!-- Секция Приимущества -->
+        <section class="section avdantages-section">
+            <div class="container">
+                <h2 class="section-title">Почему выбирают нас</h2>
+                <div class="avdantages-grid">
+                    <div class="adv-card">
+                        <div class="adv-icon">⚡</div>
+                        <h3>Быстрый поиск</h3>
+                        <p>Бронирование занимает 2 минуты. Въезд по номеру авто.</p>
+                    </div>
+                    <div class="adv-card">
+                        <div class="adv-icon">💰</div>
+                        <h3>Выгодные тарифы</h3>
+                        <p>Экономьте до 30% при бронировании от 3-х дней.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Секция: (Интерактив) -->
+        <section class="section how-it-works-section" id="how-it-works">
+            <div class="container">
+                <h2 class="section-title">Всего 3 шага до парковки</h2>
+                
+                <div class="interactive-steps-wrapper">
+                    <!-- Левая колонка: Кнопки шагов -->
+                    <div class="steps-nav">
+                        <button class="step-btn active" data-target="step-1">
+                            <span class="step-number">01</span>
+                            <div class="step-info">
+                                <span class="step-name">Выберите место</span>
+                                <span class="step-details">Сравните цены и рейтинги на карте</span>
+                            </div>
+                        </button>
+
+                        <button class="step-btn" data-target="step-2">
+                            <span class="step-number">02</span>
+                            <div class="step-info">
+                                <span class="step-name">Забронируйте онлайн</span>
+                                <span class="step-details">Оплата картой или при заезде</span>
+                            </div>
+                        </button>
+
+                        <button class="step-btn" data-target="step-3">
+                            <span class="step-number">03</span>
+                            <div class="step-info">
+                                <span class="step-name">Паркуйтесь</span>
+                                <span class="step-details">Покажите QR-код охране</span>
+                            </div>
+                        </button>
+                    </div>
+
+                    <!-- Правая колонка: Визуализация (JS) -->
+                    <div class="steps-display">
+                        <!-- Контент 1 -->
+                        <div class="step-content active" id="step-1">
+                            <div class="step-visual" style="background-color: #ffeaa7;">
+                                <div class="visual-emoji">🗺️</div>
+                                <h3>Умный поиск</h3>
+                                <p>Наша система фильтрует парковки по цене, удаленности и наличию камер.</p>
+                            </div>
+                        </div>
+
+                        <!-- Контент 2 -->
+                        <div class="step-content" id="step-2">
+                            <div class="step-visual" style="background-color: #81ecec;">
+                                <div class="visual-emoji">📱</div>
+                                <h3>Мгновенная бронь</h3>
+                                <p>Вам придет SMS и E-mail с подтверждением. Место гарантированно ваше.</p>
+                            </div>
+                        </div>
+
+                        <!-- Контент 3 -->
+                        <div class="step-content" id="step-3">
+                            <div class="step-visual" style="background-color: #fab1a0;">
+                                <div class="visual-emoji">🚗</div>
+                                <div class="qr-placeholder">QR</div>
+                                <h3>Быстрый въезд</h3>
+                                <p>Не нужно искать паркомат или охрану. Шлагбаум откроется автоматически или по коду.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Секция акции (promo) -->
+        <section class="section promo-section">
+            <div class="container">
+                <h2 class="section-title">Специальные предложения</h2>
+                <div class="promo-grid">
+                    <article class="promo-card">
+                        <div class="promo-img-placeholder" style="background: #a29bfe;">
+                            <img src="/img/promo/img_promo1.jpg" alt="imgName">
+                        </div>
+                        <div class="promo-content">
+                            <h3>Выходные в центре</h3>
+                            <p>Скидка до 40% на выходные дни.</p>
+                            <a href="#" class="btn btn-online">Подробнее</a>
+                        </div>
+                    </article>
+                    <article class="promo-card">
+                        <div class="promo-img-placeholder" style="background: #74b9ff;"></div>
+                        <div class="promo-content">
+                            <h3>Первая регистрация</h3>
+                            <p>Скидка до 15% при первом бронировании.</p>
+                            <a href="#" class="btn btn-online">Получить</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+<!-- Секция подписка (subscription) -->
+        <section class="section subscribe-section">
+            <div class="container">
+                <div class="subscribe-box">
+                    <div class="sub-text">
+                        <h2>Не пропустите скидки</h2>
+                        <p>Подпишитесь на рассылку и получайте эксклюзивные предложения</p>
+                    </div>
+                    <form class="sub-form">
+                        <input type="email" placeholder="Ваш email@example.com" required>
+                        <button type="submit" class="btn btn-primary">Подписаться</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    <footer class="main-footer">
+        <div class="container footer-content">
+            <div class="footer-col">
+                <h3>RusParking</h3>
+                <p>Удобный поиск парковок по всей России.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Меню</h4>
+                <ul class="footer-nav">
+                    <li><a href="index.html">Акции</a></li>
+                    <li><a href="search.html">Поиск</a></li>
+                    <li><a href="booking_management.html">Мои бронирования</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Контакты</h4>
+                <a href="tel:88005553535" class="phone-link">8 (800) 555-35-35</a>
+                <p>support@rusparking.ru</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 RusParking. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+        const nav = document.getElementById('mainNav');
+        nav.classList.toggle('active');
+    }
+    </script>
+    <script src="/js/mob-menu.js"></script>
+    <script src="/js/main.js"></script>
+</body>
+</html>
